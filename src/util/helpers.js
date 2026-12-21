@@ -264,7 +264,7 @@ export const processCircuitSpeed = (data) => {
 
   let maxLimit;
   if (speedUp) {
-    maxLimit = `${speedUp + measurement}/${speedDn + measurement}`;
+    maxLimit = `${speedDn + measurement}/${speedUp + measurement}`;
   } else {
     maxLimit = `${speedDn + measurement}/${speedDn + measurement}`;
   }
