@@ -140,18 +140,7 @@ export const userSlice = createSlice({
     },
     logout: (state) => {
       localStorage.removeItem('token');
-      state.loading = false;
-      state.email = '';
-      state.password = '';
-      state.firstName = '';
-      state.phoneNumber = '';
-      state.phoneExt = '';
-      state.bridgeNumber = '';
-      state.bridgeExt = '';
-      state.bridgePin = '';
-      state.activeUser = null;
-      state.success = null;
-      state.errors = null;
+      return initialState;
     },
   },
   extraReducers: (builder) => {

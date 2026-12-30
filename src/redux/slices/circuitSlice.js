@@ -377,7 +377,8 @@ export const circuitSlice = createSlice({
       .addCase(deleteConfig.rejected, (state, action) => {
         state.loading = false;
         state.circuitErrors = action.payload;
-      });
+      })
+      .addCase('user/logout', () => initialState);
   },
 });
 
