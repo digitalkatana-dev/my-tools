@@ -1,5 +1,7 @@
-import { useSelector } from 'react-redux';
+import {useEffect} from 'react';
+import {useDispatch, useSelector } from 'react-redux';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import {clearCircuitSuccess} from './redux/slices/circuitSlice';
 import './App.css';
 import ProtectedRoute from './components/ProtectedRoute';
 import MainLayout from './layouts/MainLayout';
@@ -17,6 +19,17 @@ import Settings from './features/Settings';
 function App() {
   const { theme, showHome, showGenerator } = useSelector((state) => state.app);
   const { activeUser } = useSelector((state) => state.user);
+  const {circuitSuccess} = useSelector((state)=> state.circuit);
+  const dispatch = useDispatch();
+
+  useEffect(()=> {
+    if(!circuitSuccess) return;
+    if(circutSuccess) {
+      setTimeout(()=> {
+        dispatch(clearCircuitSuccess());
+      }, 2000)
+    }
+  },[circuitSuccess, dispatch])
 
   return (
     <div className='app' data-theme={theme}>
