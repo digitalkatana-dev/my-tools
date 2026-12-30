@@ -24,7 +24,7 @@ function App() {
 
   useEffect(()=> {
     if(!circuitSuccess) return;
-    if(circutSuccess) {
+    if(circuitSuccess) {
       setTimeout(()=> {
         dispatch(clearCircuitSuccess());
       }, 2000)
